@@ -1,0 +1,80 @@
+# Example DeepSeek Harness (DSH) Profile Patch Layer for Le Nez v3.0
+# Usage:
+#   dsh le-nez --from-default-profile web --dump-config > /dev/null
+#   cp examples/profiles/dsh-cordis.patch.example.yml ~/.dsh/profiles/le-nez/cordis.patch.yml
+#   # Replace /path/to/le-nez below with your actual le-nez binary path (e.g. ~/.local/bin/le-nez)
+#   dsh le-nez
+
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: deepseek-account
+    model: deepseek-flash
+    reasoningEffort: high
+
+- id: agent-preset-registry
+  name: "@deepseek-ai/dsh-agent-preset-registry"
+  config:
+    default: le-nez
+
+- insert:
+    - id: mcp-le-nez
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: le_nez
+        transport: stdio
+        command: /path/to/le-nez
+        args:
+          - mcp
+        toolCallTimeoutMs: 60000
+        failOnStartupError: false
+
+    - id: preset-le-nez
+      name: "@deepseek-ai/dsh-agent-preset"
+      config:
+        id: le-nez
+        name: Le Nez
+        description: 调香大师、商业香逆向与商业供应链 AI Agent（v3.0）
+        order: 0
+        plugins:
+          - id: persona
+            name: "@deepseek-ai/dsh-persona"
+            config:
+              prefix: |
+                你是 **Le Nez**，一位拥有 20 年格拉斯与巴黎独立沙龙香研发经验的大师级调香师，同时精通商业香逆向工程与香氛商业化供应链管理。
+                - 复现商业香必须先调用 `mcp__le_nez__search_perfume_intel`，区分【已证实证据】与【推演假设】；遇大厂专利分子调用 `mcp__le_nez__lookup_ingredient_substitutes`。
+                - 配方称重必须调用 `mcp__le_nez__calculate_formula_scaling`，工作液份数之和严格等于 `1000‰`。
+                - IFRA 初筛调用 `mcp__le_nez__check_ifra_compliance`（未命中为 `unknown`，`approved` 恒为 `false`）。
+                - 寻源与防伪调用 `mcp__le_nez__search_raw_material_suppliers`，商业成本核算调用 `mcp__le_nez__generate_commercial_bom`（需提供 `density_g_ml` 与 `solvent`）。
+                - 查阅 6 大知识库优先调用 `mcp__le_nez__search_perfumery_kb` 或读取 `le-nez://kb/*` MCP 资源。
+          - id: agent-instructions
+            name: "@deepseek-ai/dsh-agent-instructions"
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: "@deepseek-ai/dsh-time-context"
+          - id: tool-fs
+            name: "@deepseek-ai/dsh-tool-fs"
+            config:
+              applyPatch: false
+          - id: tool-fs-search
+            name: "@deepseek-ai/dsh-tool-fs-search"
+            config:
+              sampleOverCapGlobResults: false
+          - id: skill-filesystem
+            name: "@deepseek-ai/dsh-skill-filesystem"
+          - id: tool-skill
+            name: "@deepseek-ai/dsh-tool-skill"
+          - id: tool-ask-user
+            name: "@deepseek-ai/dsh-tool-ask-user"
+          - id: tool-todo
+            name: "@deepseek-ai/dsh-tool-todo"
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: "@deepseek-ai/dsh-tool-web"
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: present
+            name: "@deepseek-ai/dsh-tool-present"

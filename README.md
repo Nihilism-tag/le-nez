@@ -96,6 +96,48 @@ le-nez chat --session project-pine --show-tools
 
 # 导出完整配置包（System Prompt + 参数 + 工具 Schema + 引导词，可直接导入 Dify / Coze / Assistants）
 le-nez export-config --output le-nez-bundle.json
+
+# 以标准 stdio MCP Server 模式运行（零额外依赖，暴露 7 个工具 + 7 个知识库/提示词资源 + 5 个 Prompt）
+le-nez mcp
+```
+
+## MCP 模式部署（Hermes Agent & DeepSeek Harness Profile）
+
+`le-nez mcp` 实现了零第三方依赖的标准 JSON-RPC 2.0 stdio MCP Server：
+- **7 个工具**：全部 6 个核心确定性工具 + `search_perfumery_kb`（6 大知识库检索），`inputSchema` 自动展开 `$ref` 并投影到可移植 JSON Schema 子集，兼容 Hermes、DSH（`assertSupportedJsonSchema`）、Claude Desktop、Cursor 等主流客户端；服务端内部仍保留完整 Draft 2020-12 强校验。
+- **7 个 MCP Resources**：`le-nez://prompt/system` 与 `le-nez://kb/{materials,ifra_guide,accords,troubleshooting,reverse,supply_chain}`。
+- **5 个 MCP Prompts**：`le_nez_master_perfumer` + 4 条三轨快捷引导词。
+
+### 接入 Hermes Agent（独立 Profile）
+
+```bash
+# 1. 创建独立 le-nez profile（隔离 SOUL.md 与工具配置，不改动默认 profile）
+hermes profile create le-nez --no-alias --description "Le Nez — 调香大师、商业香逆向与商业供应链 AI Agent"
+
+# 2. 将 Le Nez v3.0 系统提示词写入 ~/.hermes/profiles/le-nez/SOUL.md
+cp le_nez/data/prompt.md ~/.hermes/profiles/le-nez/SOUL.md
+
+# 3. 挂载 stdio MCP Server 并验收工具发现
+hermes -p le-nez mcp add le-nez --command /path/to/le-nez --args mcp
+hermes -p le-nez mcp test le-nez
+
+# 4. 启动独立调香师会话
+hermes -p le-nez
+```
+
+### 接入 DeepSeek Harness（DSH 独立 Profile）
+
+DSH 内置 `@deepseek-ai/dsh-mcp-client` 与 `@deepseek-ai/dsh-agent-preset`，可在独立 profile 中直接挂载 `le-nez mcp` 并将 `Le Nez` 设为默认 Agent Preset（工具自动命名为 `mcp__le_nez__*`）：
+
+```bash
+# 1. 从内置 web 模板派生独立 profile
+dsh le-nez --from-default-profile web --dump-config > /dev/null
+
+# 2. 复制示例 patch 并把 /path/to/le-nez 替换为本机 le-nez 路径
+cp examples/profiles/dsh-cordis.patch.example.yml ~/.dsh/profiles/le-nez/cordis.patch.yml
+
+# 3. 启动 Le Nez 专属 DSH Web 界面
+dsh le-nez
 ```
 
 ## Python API 示例

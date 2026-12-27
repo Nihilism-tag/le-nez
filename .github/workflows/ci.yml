@@ -39,4 +39,5 @@ jobs:
           python -m build
           le-nez info
           le-nez tools --json > /dev/null
+          le-nez mcp --help > /dev/null
           le-nez call generate_commercial_bom --file examples/scenario.json > /dev/null

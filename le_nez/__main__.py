@@ -23,6 +23,7 @@ from .agent import (
 )
 from .common import dump, load
 from .kb import KnowledgeBase
+from .mcp_server import serve_stdio
 from .safety import import_overview
 
 
@@ -226,6 +227,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_info = sub.add_parser("info", help="查看 Le Nez 运行状态与本地快照信息")
     p_info.add_argument("--home", help="本地工作目录")
 
+    p_mcp = sub.add_parser("mcp", help="以标准 stdio MCP Server 模式运行（兼容 Hermes / DSH）")
+    p_mcp.add_argument("--home", help="本地工作目录（默认 LE_NEZ_HOME 或 ~/.le-nez）")
+
     return parser
 
 
@@ -236,6 +240,9 @@ def main(argv: Sequence[str] | None = None, stdin: TextIO | None = None) -> int:
 
     if args.command == "chat":
         return _run_chat(args, stdin or sys.stdin)
+
+    if args.command == "mcp":
+        return serve_stdio(home=args.home)
 
     if args.command == "tools":
         if args.json:
