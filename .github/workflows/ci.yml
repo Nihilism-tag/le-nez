@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and dev tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . ruff mypy build types-simplejson types-jsonschema
+
+      - name: Lint and type-check
+        run: |
+          ruff check le_nez tests
+          mypy le_nez tests
+
+      - name: Run test suite
+        run: |
+          python -W error::ResourceWarning -m unittest discover -s tests -v
+
+      - name: Build distribution and smoke-test CLI
+        run: |
+          python -m build
+          le-nez info
+          le-nez tools --json > /dev/null
+          le-nez call generate_commercial_bom --file examples/scenario.json > /dev/null

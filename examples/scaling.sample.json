@@ -1,0 +1,46 @@
+{
+  "total_batch_grams": 50,
+  "concentration_percent": 20,
+  "ingredients": [
+    {
+      "name": "Bergamot Oil FCF (8007-75-8)",
+      "parts_per_thousand": 150,
+      "dilution_percent": 100
+    },
+    {
+      "name": "Cardamom Oil (8000-66-6)",
+      "parts_per_thousand": 50,
+      "dilution_percent": 100
+    },
+    {
+      "name": "Violet Leaf Absolute 1% (8024-08-6)",
+      "parts_per_thousand": 40,
+      "dilution_percent": 1
+    },
+    {
+      "name": "Aldehyde C-12 MNA 1% (110-41-8)",
+      "parts_per_thousand": 20,
+      "dilution_percent": 1
+    },
+    {
+      "name": "Iso E Super (54464-57-2)",
+      "parts_per_thousand": 340,
+      "dilution_percent": 100
+    },
+    {
+      "name": "Cedarwood Virginia Oil (8000-27-9)",
+      "parts_per_thousand": 200,
+      "dilution_percent": 100
+    },
+    {
+      "name": "Vetiver Oil (8016-96-4)",
+      "parts_per_thousand": 120,
+      "dilution_percent": 100
+    },
+    {
+      "name": "Ambroxan 10% (6790-58-5)",
+      "parts_per_thousand": 80,
+      "dilution_percent": 10
+    }
+  ]
+}

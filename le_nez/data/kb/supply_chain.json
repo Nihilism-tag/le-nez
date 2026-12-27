@@ -1,0 +1,82 @@
+{
+  "module": "supply_chain",
+  "title": "中国商业供应链与合规库（NMPA / 防伪黑名单 / 包材辅料）",
+  "high_adulteration_watchlist": [
+    {
+      "name": "迈索尔檀香精油 (Mysore Sandalwood)",
+      "cas_number": "8006-87-9",
+      "risk": "极高",
+      "rule": "市场明显低于经核验基准底价 30% 时必须触发 suspected_adulteration 警报并拒录 BOM；常见以合成檀香/雪松+溶剂冒充。"
+    },
+    {
+      "name": "沉香精油 (Oud / Agarwood Oil)",
+      "cas_number": "94350-09-1",
+      "risk": "极高",
+      "rule": "无完整产地/GC-MS 报告的低价沉香极易为香精勾兑，商业配方建议优先用合规复合木质香基。"
+    },
+    {
+      "name": "大马士革玫瑰净油/精油 (Rose Damascena)",
+      "cas_number": "8007-01-0",
+      "risk": "极高",
+      "rule": "高单价天然花香，常见以苯乙醇+香茅醇稀释冒充纯油；须核验 COA/GC 谱图与原厂批次。"
+    },
+    {
+      "name": "鸢尾黄油 (Orris Butter)",
+      "cas_number": "8002-73-1",
+      "risk": "极高",
+      "rule": "必须明确 Irone（鸢尾酮）标称含量（常见 15%）与 COA；低价品常为肉豆蔻酸稀释。"
+    },
+    {
+      "name": "天然龙涎香 (Ambergris)",
+      "cas_number": "8038-65-1",
+      "risk": "极高",
+      "rule": "商业合规香水几乎全部采用合成 Ambroxan（6790-58-5）替代，谨防假货与来源合规风险。"
+    }
+  ],
+  "nmpa_compliance": [
+    {
+      "topic": "中国 NMPA 普通化妆品备案",
+      "details": "香水/古龙水上市销售属于普通化妆品管理，需完成国家药监局（NMPA）备案，包括产品配方表、完整安全评估报告、微生物/理化/重金属检验及标签合规审核。"
+    },
+    {
+      "topic": "IECIC 目录与原料安全信息报送码",
+      "details": "所有单一原料须在《已使用化妆品原料目录（IECIC）》内；企业需向原料商索取原料安全信息报送码（或完整原料安全信息附件）、COA、MSDS/SDS 与 IFRA 符合性证明。"
+    },
+    {
+      "topic": "打样分流 vs 持证香精厂复配",
+      "details": "打样/DIY 阶段可通过淘宝/京东口碑分装店小规格验证；商业量产与上市备案强烈建议携定稿配方委托持证香精香料厂（如具备化妆品级香精生产资质）复配，一次性取得规范的复合香精 COA/MSDS/IFRA 证书及统一报送码，大幅降低多头原料合规成本。"
+    }
+  ],
+  "excipients_and_packaging": [
+    {
+      "item": "95%-96% 化妆品级变性乙醇",
+      "notes": "属于易燃危险化学品；商业量产必须向具备危化品经营许可的合规供应商采购，索取 MSDS、脱臭检验证明，并在合规灌装代工厂（OEM/ODM）完成配料与灌装。"
+    },
+    {
+      "item": "抗氧与抗光稳定剂（BHT / UV-P）",
+      "notes": "透明玻璃瓶装含柑橘、香兰素或易氧化烯烃的配方，常需在代工厂指导下按法规上限添加微剂量抗氧化剂（如 BHT）与紫外吸收剂（如 UV-P）。"
+    },
+    {
+      "item": "FEA15 卡口玻璃瓶与泵头",
+      "notes": "商业香水标准口径多为 FEA15 卡口；公模瓶 MOQ 通常在 500-3000 套，定制开模需 10000+ 套。单瓶成本核算需计入灌装与管路残留损耗（默认 5%-8%，建议取 6%）及包材破损余量。"
+    }
+  ],
+  "external_authoritative_sources": [
+    {
+      "name": "The Good Scents Company (TGSC)",
+      "use": "CAS 号、沸点、留香时长与气味描述校验"
+    },
+    {
+      "name": "ScenTree",
+      "use": "植物学分类与气味家族本体树"
+    },
+    {
+      "name": "Pyrfume",
+      "use": "开源嗅觉心理物理学数据集（SMILES/CID 与感知标签）"
+    },
+    {
+      "name": "IFRA Standards Library",
+      "use": "官方 51st Amendment 标准与 Overview 表格源头"
+    }
+  ]
+}

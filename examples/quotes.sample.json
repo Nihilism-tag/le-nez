@@ -1,0 +1,30 @@
+[
+  {
+    "name": "龙涎酮 Iso E Super",
+    "cas_number": "54464-57-2",
+    "platform": "1688",
+    "sourcing_stage": "commercial_bulk",
+    "docs": ["COA", "MSDS", "IFRA"],
+    "moq_grams": 500,
+    "pack_grams": 500,
+    "dilution_percent": 100,
+    "unit_price_cny_per_kg": 370,
+    "source": "example-only-replace-with-verified-quote",
+    "valid_until": "2099-01-01",
+    "reviewed": true
+  },
+  {
+    "name": "龙涎酮 Iso E Super",
+    "cas_number": "54464-57-2",
+    "platform": "1688",
+    "sourcing_stage": "commercial_bulk",
+    "docs": ["COA", "MSDS", "IFRA"],
+    "moq_grams": 500,
+    "pack_grams": 500,
+    "dilution_percent": 100,
+    "unit_price_cny_per_kg": 45,
+    "source": "example-lowball-adulteration-trap",
+    "valid_until": "2099-01-01",
+    "reviewed": true
+  }
+]

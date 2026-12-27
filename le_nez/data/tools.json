@@ -1,0 +1,421 @@
+[
+  {
+    "name": "search_perfume_intel",
+    "description": "联网检索指定商业香水的逆向工程情报，包括香调表、调香师风格、INCI包装成分表（用于致敏原反推）以及DIY调香社区或公开的GC-MS结构分析。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "perfume_name": {
+          "type": "string",
+          "description": "目标香水的完整品牌名与名称，建议使用英文原名以提高检索命中率，例如 'Le Labo Santal 33'",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "search_focus": {
+          "type": "array",
+          "description": "本次需要定向检索的情报维度，可多选",
+          "items": {
+            "type": "string",
+            "enum": [
+              "notes_and_reviews",
+              "inci_ingredients",
+              "gcms_and_diy_formula",
+              "perfumer_signature"
+            ],
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 200
+        }
+      },
+      "required": [
+        "perfume_name",
+        "search_focus"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "lookup_ingredient_substitutes",
+    "description": "检索特定香料或大厂垄断分子（Captives）的公开市售替代原料或替代香基。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target_ingredient": {
+          "type": "string",
+          "description": "需要被替代的原料或大厂专利分子名称（如：Akigalawood、Georgywood、迈索尔檀香）",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "constraint": {
+          "type": "string",
+          "enum": [
+            "captive_replacement",
+            "lower_cost",
+            "vegan_synthetic",
+            "ifra_safe",
+            "longer_longevity"
+          ],
+          "description": "寻找替代品的核心限制条件；复现商业香遇到专利原料时选 captive_replacement",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "target_ingredient"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "calculate_formula_scaling",
+    "description": "根据香精配方比例（‰）、目标成品总克数以及目标浓度（如EDP 20%），精确计算每种原料所需称重克数及所需溶剂（乙醇/DPG）重量。 份数按实际称取的工作液计，不按纯物质计。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "total_batch_grams": {
+          "type": "number",
+          "description": "最终需要配制的成品总重量（克），例如 50",
+          "exclusiveMinimum": 0
+        },
+        "concentration_percent": {
+          "type": "number",
+          "description": "香精浓度百分比，例如 EDP 填 20，EDT 填 10",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "ingredients": {
+          "type": "array",
+          "description": "香精配方列表，各项 parts_per_thousand 之和应为 1000",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "parts_per_thousand": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "dilution_percent": {
+                "type": "number",
+                "description": "原料预稀释浓度，纯油填 100，10%稀释填 10",
+                "exclusiveMinimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "name",
+              "parts_per_thousand",
+              "dilution_percent"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 200
+        }
+      },
+      "required": [
+        "total_batch_grams",
+        "concentration_percent",
+        "ingredients"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "check_ifra_compliance",
+    "description": "按指定 IFRA 快照筛查所列物质在成品中的质量百分比；缺数据为 unknown，不能出具合规证明。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "ifra_category": {
+          "type": "string",
+          "enum": [
+            "Cat_4_Fine_Fragrance",
+            "Cat_10A_Diffuser",
+            "Cat_12_Candle"
+          ],
+          "description": "IFRA 产品应用类别",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "concentration_percent": {
+          "type": "number",
+          "description": "成品中的香精总浓度百分比",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "restricted_materials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cas_or_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "percent_in_oil": {
+                "type": "number",
+                "description": "该原料在纯香精中的百分比",
+                "exclusiveMinimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "cas_or_name",
+              "percent_in_oil"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 200
+        }
+      },
+      "required": [
+        "ifra_category",
+        "concentration_percent",
+        "restricted_materials"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "search_raw_material_suppliers",
+    "description": "在合规电商或B2B原料平台（淘宝、京东、1688、专业化工B2B）搜索香精香料原材料，返回价格梯度、规格、最小起订量(MOQ)及合规资质线索（COA/MSDS/报送码）。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "material_name": {
+          "type": "string",
+          "description": "原料中英文标准名，例如 'Iso E Super 龙涎酮'",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "cas_number": {
+          "type": "string",
+          "description": "用于精准防伪锚定的CAS号，例如 '54464-57-2'",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "platforms": {
+          "type": "array",
+          "description": "指定搜索的合规平台列表",
+          "items": {
+            "type": "string",
+            "enum": [
+              "taobao",
+              "jd",
+              "1688",
+              "chemical_b2b"
+            ],
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 200
+        },
+        "sourcing_stage": {
+          "type": "string",
+          "enum": [
+            "rd_sampling",
+            "commercial_bulk"
+          ],
+          "description": "rd_sampling（打样小规格10g-100g，偏淘宝/京东）；commercial_bulk（商业量产1kg+，偏1688/B2B）",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "require_compliance_docs": {
+          "type": "boolean",
+          "description": "是否强制过滤具备 COA、MSDS、IFRA 或化妆品原料报送码的供应商"
+        }
+      },
+      "required": [
+        "material_name",
+        "cas_number",
+        "platforms",
+        "sourcing_stage"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "generate_commercial_bom",
+    "description": "按明确的假设或已核验报价计算首批预算、余料与单瓶成本；直接调用只作试算，不得当成采购建议。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "bottle_volume_ml": {
+          "type": "number",
+          "description": "单瓶香水容量（毫升），如 30 或 50",
+          "exclusiveMinimum": 0
+        },
+        "concentration_percent": {
+          "type": "number",
+          "description": "香精浓度（%），如 EDP 填 18 或 20",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "production_units": {
+          "type": "integer",
+          "description": "计划生产总瓶数，如 100 或 1000",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "waste_rate_percent": {
+          "type": "number",
+          "description": "生产灌装损耗率（%），默认建议填 6",
+          "minimum": 0,
+          "exclusiveMaximum": 100,
+          "default": 6
+        },
+        "sourced_materials": {
+          "type": "array",
+          "description": "已寻源的配方原料报价列表",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "cas_number": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "parts_per_thousand": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "unit_price_cny_per_kg": {
+                "type": "number",
+                "description": "折算后的每公斤采购单价（人民币）",
+                "exclusiveMinimum": 0
+              },
+              "moq_grams": {
+                "type": "number",
+                "description": "供应商最小起订克数",
+                "exclusiveMinimum": 0
+              },
+              "platform": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "pack_grams": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "dilution_percent": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "name",
+              "parts_per_thousand",
+              "unit_price_cny_per_kg",
+              "moq_grams"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 200
+        },
+        "packaging_unit_cost_cny": {
+          "type": "number",
+          "description": "单套包材估算成本（瓶身+泵头+盖子+彩盒），可选",
+          "minimum": 0
+        },
+        "density_g_ml": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "成品实测密度 (g/mL)"
+        },
+        "solvent": {
+          "$ref": "#/$defs/quote"
+        }
+      },
+      "required": [
+        "bottle_volume_ml",
+        "concentration_percent",
+        "production_units",
+        "sourced_materials",
+        "density_g_ml",
+        "solvent"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "quote": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "cas_number": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "unit_price_cny_per_kg": {
+              "type": "number",
+              "description": "折算后的每公斤采购单价（人民币）",
+              "exclusiveMinimum": 0
+            },
+            "moq_grams": {
+              "type": "number",
+              "description": "供应商最小起订克数",
+              "exclusiveMinimum": 0
+            },
+            "platform": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            "pack_grams": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "dilution_percent": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "name",
+            "unit_price_cny_per_kg",
+            "moq_grams"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+]

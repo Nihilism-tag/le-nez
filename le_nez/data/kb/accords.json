@@ -1,0 +1,42 @@
+{
+  "module": "accords",
+  "title": "经典香基库（Classic Accords）",
+  "items": [
+    {
+      "name": "Cologne（古龙水香基）",
+      "family": "Citrus Aromatic",
+      "skeleton": "佛手柑 FCF 400‰ + 柠檬/苦橙叶 250‰ + 橙花/苦橙花 150‰ + 薰衣草/迷迭香 100‰ + 洁净白麝香 100‰",
+      "notes": "清脆通透、高挥发前调为主，常作 EDT/EDC 或现代香水开篇提亮。"
+    },
+    {
+      "name": "Fougère（馥奇香基）",
+      "family": "Aromatic Fougère",
+      "skeleton": "薰衣草/乙酸芳樟酯 350‰ + 香豆素 150‰ + 橡苔替代/低苔黑醛橡苔 100‰ + 天竺葵/香叶醇 150‰ + 佛手柑与木质基底 250‰",
+      "notes": "薰衣草-香豆素-苔藓三角骨架；注意香豆素与橡苔的 IFRA 上限。"
+    },
+    {
+      "name": "Chypre（西普香基）",
+      "family": "Chypre",
+      "skeleton": "佛手柑 FCF 300‰ + 岩蔷薇/劳丹脂 180‰ + 广藿香 220‰ + 低苔黑醛橡苔/橡苔分子 120‰ + 玫瑰/茉莉花心 180‰",
+      "notes": "明亮柑橘开篇与干燥深沉苔藓广藿基底的强烈明暗对比。"
+    },
+    {
+      "name": "Amber（琥珀香基）",
+      "family": "Ambery / Oriental",
+      "skeleton": "香兰素 200‰ + 安息香脂/劳丹脂 350‰ + 广藿香 150‰ + 香豆素 100‰ + 降龙涎香醚/麝香 200‰",
+      "notes": "温暖树脂甜韵；控制香兰素防变色与发腻，可加雪松/焚香收干。"
+    },
+    {
+      "name": "Grojsman Accord（格罗杰曼香基）",
+      "family": "Floral Woody Musk",
+      "skeleton": "Iso E Super 250‰ + Hedione 250‰ + 甲基紫罗兰酮 250‰ + 佳乐麝香（Galaxolide）250‰",
+      "notes": "索菲亚·格罗杰曼标志性 1:1:1:1 现代通透木质粉感骨架，极易扩展为花香木质或贴肤伪体香。"
+    },
+    {
+      "name": "Rainy Pine & Wet Stone（雨前松林与潮湿岩壁意象参考）",
+      "family": "Cold Woody Mineral",
+      "skeleton": "冷冽柑橘/小豆蔻 150‰ + 紫罗兰叶(1%)/醛C-12(1%) 60‰ + 雪松/Iso E Super 450‰ + 岩兰草/广藿香 200‰ + 降龙涎香醚/白麝香 140‰",
+      "notes": "通过微剂量脂肪醛+紫罗兰叶塑造潮湿冷空气，用岩兰草与雪松稳住岩石与针叶木骨干。"
+    }
+  ]
+}

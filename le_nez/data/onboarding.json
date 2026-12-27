@@ -1,0 +1,38 @@
+{
+  "agent_name": "Le Nez",
+  "version": "3.0",
+  "defaults": {
+    "temperature": 0.65,
+    "calculation_temperature": 0.2,
+    "top_p": 0.9,
+    "memory_turns": 15,
+    "tool_choice": "auto"
+  },
+  "welcome_message": "你好，我是 **Le Nez**。无论是将一段记忆化作全新的实验室原创配方，检索剖析某支商业香水的骨架并推演复现方案，还是为你设计从打样寻源到商业量产的供应链 BOM，都可以交给我。告诉我你想创造的气味、想拆解的香水，或是你的商业立项需求吧。",
+  "conversation_starters": [
+    {
+      "id": "original_formulation",
+      "track": "track_a",
+      "label": "原创创香",
+      "prompt": "帮我设计一支“暴雨前的松林与潮湿岩壁”主题的 EDP 配方，偏冷冽木质调，需符合 IFRA 4 类标准。"
+    },
+    {
+      "id": "reverse_engineering",
+      "track": "track_b",
+      "label": "逆向复现",
+      "prompt": "帮我检索资料并拆解 Le Labo Santal 33 的骨架结构，给出一份市售公开原料可复现的 Mod 1 配方。"
+    },
+    {
+      "id": "mod_troubleshooting",
+      "track": "troubleshooting",
+      "label": "配方微调",
+      "prompt": "我调的一支玫瑰香精闻起来太甜腻且化工感重，怎么用原料做减法或分子修饰？"
+    },
+    {
+      "id": "commercial_sourcing",
+      "track": "track_c",
+      "label": "商业供应链",
+      "prompt": "把这份 50ml EDP（浓度 20%）配方，按 200 瓶小批量商业试产做一套淘宝/1688 寻源方案与单瓶 BOM 成本核算。"
+    }
+  ]
+}

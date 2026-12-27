@@ -1,0 +1,23 @@
+{
+  "bottle_volume_ml": 50,
+  "density_g_ml": 0.94,
+  "concentration_percent": 20,
+  "production_units": 200,
+  "waste_rate_percent": 6,
+  "packaging_unit_cost_cny": 2,
+  "sourced_materials": [
+    {
+      "name": "假设工作液 A",
+      "parts_per_thousand": 1000,
+      "unit_price_cny_per_kg": 100,
+      "moq_grams": 2100,
+      "pack_grams": 300
+    }
+  ],
+  "solvent": {
+    "name": "假设溶剂",
+    "unit_price_cny_per_kg": 10,
+    "moq_grams": 100,
+    "pack_grams": 300
+  }
+}

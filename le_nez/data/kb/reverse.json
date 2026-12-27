@@ -1,0 +1,141 @@
+{
+  "module": "reverse",
+  "title": "逆向工程专用库（5A INCI 致敏原反推 + 5B Captives 替代词典）",
+  "perfumes": [
+    {
+      "perfume_name": "Le Labo Santal 33",
+      "focus": "notes_and_reviews",
+      "url": "https://www.lelabofragrances.com/santal-33-147.html?size=100ml",
+      "summary": "品牌描述：豆蔻、紫罗兰和鸢尾的粉感，澳洲檀木与雪松，伴有烟、皮革和麝香。"
+    },
+    {
+      "perfume_name": "Le Labo Santal 33",
+      "focus": "inci_ingredients",
+      "url": "https://www.lelabofragrances.com/santal-33-147.html?size=100ml",
+      "summary": "品牌页面 ILN54063 列出 Tetramethyl Acetyloctahydronaphthalenes、Santalol、Linalool、Pinene 等；不是定量组成，以实际包装为准。"
+    }
+  ],
+  "substitutes": [
+    {
+      "target": "Akigalawood",
+      "aliases": [
+        "阿基加拉木",
+        "奇华顿专利广藿胡椒木"
+      ],
+      "owner": "Givaudan (Captive)",
+      "constraint": "captive_replacement",
+      "options": [
+        "Iso E Super",
+        "Patchouli oil",
+        "Black pepper oil"
+      ],
+      "tradeoff": "用木质、广藿香和胡椒分开构造，辛香消退可能更快。"
+    },
+    {
+      "target": "Georgywood",
+      "aliases": [
+        "乔治木",
+        "Givaudan Georgywood"
+      ],
+      "owner": "Givaudan (Captive)",
+      "constraint": "captive_replacement",
+      "options": [
+        "Iso E Super",
+        "Ambroxan"
+      ],
+      "tradeoff": "干燥的琥珀尾韵可能更明显。"
+    },
+    {
+      "target": "Mahonial",
+      "aliases": [
+        "马霍尼醛",
+        "Givaudan Mahonial"
+      ],
+      "owner": "Givaudan (Captive)",
+      "constraint": "captive_replacement",
+      "options": [
+        "Hedione",
+        "Phenethyl alcohol",
+        "Linalool"
+      ],
+      "tradeoff": "偏茉莉和玫瑰，不能等量替代铃兰感。"
+    },
+    {
+      "target": "迈索尔檀香",
+      "aliases": [
+        "Mysore Sandalwood",
+        "Sandalwood Oil Mysore",
+        "8006-87-9"
+      ],
+      "owner": "Protected Natural",
+      "constraint": "vegan_synthetic",
+      "options": [
+        "Bacdanol",
+        "Javanol (10% dil)",
+        "Cedarwood Virginia Oil"
+      ],
+      "tradeoff": "成本与供应可控且无需野生林木，但天然树脂醇厚层次略浅。"
+    },
+    {
+      "target": "迈索尔檀香",
+      "aliases": [
+        "Mysore Sandalwood",
+        "Sandalwood Oil Mysore",
+        "8006-87-9"
+      ],
+      "owner": "Protected Natural",
+      "constraint": "lower_cost",
+      "options": [
+        "Bacdanol",
+        "Iso E Super",
+        "Vanillin (10% dil)"
+      ],
+      "tradeoff": "大幅降低单瓶成本，奶感需通过极微量香兰素/内酯补足。"
+    },
+    {
+      "target": "龙涎香",
+      "aliases": [
+        "Ambergris",
+        "天然龙涎香"
+      ],
+      "owner": "Animal-derived Natural",
+      "constraint": "vegan_synthetic",
+      "options": [
+        "Ambroxan (10% dil)",
+        "Cedarwood Virginia Oil",
+        "Labdanum"
+      ],
+      "tradeoff": "稳定合规且无动物来源争议，海洋动物咸感较天然灰龙涎更洁净。"
+    },
+    {
+      "target": "大马士革玫瑰净油",
+      "aliases": [
+        "Rose Damascena Absolute",
+        "Rose Damascena Oil",
+        "8007-01-0"
+      ],
+      "owner": "High-cost Natural",
+      "constraint": "lower_cost",
+      "options": [
+        "Phenethyl Alcohol",
+        "Citronellol",
+        "Geraniol",
+        "Trace Rose Damascena (10% dil)"
+      ],
+      "tradeoff": "用经典玫瑰合成骨架承载主体，仅用微量天然玫瑰提神，兼顾质感与成本。"
+    }
+  ],
+  "inci": {
+    "Linalool": "单体或含芳樟醇的复合原料（佛手柑、薰衣草、香菜等）都可能贡献，不能锁定单一植物来源。",
+    "Pinene": "松针、柏木、豆蔻、柑橘精油均可带入，不是天然松油的唯一证据。",
+    "Santalol": "提示檀香精油或檀香醇体系，但不能反推出檀木种属、产地或精确用量。",
+    "Limonene": "几乎所有柑橘精油与部分松柏/草本精油均含柠檬烯，常指示柑橘前调。",
+    "Coumarin": "提示香豆素单体或零陵香豆/薰衣草体系，多见于馥奇或琥珀尾调。",
+    "Eugenol": "提示丁香、肉桂、玫瑰或辛香修饰，属于 IFRA 限用致敏原。",
+    "Geraniol": "玫瑰、天竺葵或玫瑰单体体系的重要指标，但不能区分天然与合成。",
+    "Citronellol": "常见于玫瑰花心与天竺葵结构。",
+    "Alpha-Isomethyl Ionone": "强指向粉感紫罗兰/鸢尾木质结构（如 Grojsman、Santal 风格）。",
+    "Tetramethyl Acetyloctahydronaphthalenes": "欧盟新规致敏原 INCI 命名，对应 Iso E Super 类木质酮体系。",
+    "Evernia Prunastri Extract": "对应橡苔提取物，强烈指向传统西普或馥奇骨架，须重点核查 IFRA 限值。"
+  }
+}

@@ -1,0 +1,13 @@
+.venv/
+.local/
+.env*
+!.env.example
+__pycache__/
+*.py[cod]
+*.sqlite*
+.DS_Store
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.mypy_cache/
